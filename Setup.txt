@@ -9,7 +9,26 @@ $ paru -S arduino-ide-bin
 Enable USB/Serial Port access
 $ sudo usermod -aG uucp $USER
 
-Add DevBoard
-- Connect your ESP32 to your PC using micro-usb.
+-> Add ESP32 support in Arduino IDE:
+- Connect/Plug your ESP32 to your PC using micro-usb.
 - Open arduino program
-- 
+- Click File → then click Preferences.
+- In "Additional boards manager URLs" paste: 
+https://espressif.github.io/arduino-esp32/package_esp32_index.json
+- Click Ok
+- Click Tools → click Board → click Boards Manager, search for esp32 click 'esp32 by Expressif systems' then click install
+(It will take sometime)
+
+-> Select board and port:
+- Click Tools → click Board → click esp32 → select 'ESP32 Dev Module' (or "DOIT ESP32 DEVKIT V1")
+- Click Tools → click Port → pick the COM port that appears when you plug the board in
+
+-> Run the code:
+- In folder name 'arduino-cpp', copy code/content of the file and paste in the arduino code editor. 
+- Click the upload button (Arrow ->)
+- Wait for few seconds then watch an LED blink on your ESP32 board.
+All good ✅
+
+Rust Dev Setup
+===========================
+Pending...
