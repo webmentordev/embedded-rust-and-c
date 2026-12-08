@@ -1,0 +1,15 @@
+ESP32 DevKit (DOIT-style, 30 pins, micro-USB)
+Buy/Specs here: https://www.daraz.pk/products/i222111657-s1437471924.html
+
+Arduino IDE Setup
+===========================
+Install in Arch/CachyOS:
+$ paru -S arduino-ide-bin
+
+Enable USB/Serial Port access
+$ sudo usermod -aG uucp $USER
+
+Add DevBoard
+- Connect your ESP32 to your PC using micro-usb.
+- Open arduino program
+- 
