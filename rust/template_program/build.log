@@ -1,0 +1,14 @@
+   Compiling esp-idf-sys v0.39.0 (https://github.com/esp-rs/esp-idf.git#78dc26b4)
+   Compiling esp-idf-hal v0.48.0 (https://github.com/esp-rs/esp-idf.git#78dc26b4)
+   Compiling esp-idf-svc v0.54.2 (https://github.com/esp-rs/esp-idf.git#78dc26b4)
+   Compiling program_1 v0.1.0 (/home/ahmer/Downloads/rust/embedded-rust/rust/template_program)
+warning: unused dependency `embassy-time`
+  --> Cargo.toml:28:1
+   |
+28 | embassy-time = { version = "0.5", features = ["generic-queue-8"] }
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `embassy-time`
+warning: `program_1` (manifest) generated 1 warning
+    Finished `dev` profile [optimized + debuginfo] target(s) in 35.22s
