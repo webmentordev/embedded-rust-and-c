@@ -12,6 +12,8 @@ use esp_idf_svc::wifi::{
     AccessPointConfiguration, AuthMethod, BlockingWifi, Configuration, EspWifi,
 };
 
+// Assign Nearby permission to your Browser app if it casue connection issue
+// My device's IP was 192.168.71.1. so visit webpage with http://192.168.71.1/ not just the IP
 const AP_SSID: &str = "MyESP32";
 const AP_PASSWORD: &str = "12345678"; // must be 8+ characters
 
