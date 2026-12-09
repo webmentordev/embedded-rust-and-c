@@ -31,4 +31,24 @@ All good ✅
 
 Rust Dev Setup
 ===========================
-Pending...
+-> Install Rust from rustup.rs
+-> Install the ESP tooling
+    - cargo install espup
+    - espup install
+    - cargo install ldproxy
+    - cargo install espflash
+    - cargo install cargo-generate
+
+-> Install CachyOS packages & assign permission:
+$ sudo pacman -S --needed git wget flex bison gperf python python-pip cmake ninja ccache libusb dfu-util
+$ sudo usermod -aG uucp $USER
+
+-> Generate a project from a template:
+$ cargo generate esp-rs/esp-idf-template cargo
+
+(If the project is stuck at compiling, use this command to see if size is going up. It was 4.6GB for me)
+$ watch -n 5 du -sh ~/path/to/program_1/.embuild
+
+-> Connect & upload the program
+Connect your ESP32 and run this command.
+$ cargo run
