@@ -90,6 +90,33 @@ panic_handler
 Find memory layout for the target microcontroller, memory.x
 qemu-system-arm to run the built project binary
 
+===================
+Memory Mapped Registers
+===================
+- Micro-architecture Crate - Covers features common to every microcontroller with the same processor core, E.g interrupt control and SysTick
+- Peripheral Access Crate (PAC) - Wrapper over memory-mapped registers, letting you control peripherals directly as described in the Manual.
+- HAL Crate - a user-friendly API for a specific processor, embedded-hal traits such as a Serial struct for GPIO pins and a baud rate and to send bytes.
+- Board Crate - pre-configuring peripherals and GPIO pins for a specific development board. Alternative to HAL
+
+
+===================
+Semihosting
+===================
+A mechanism that lets embedded devices do I/O on the host and mainly log messages to the host console
+
+
+===================
+Panicking
+===================
+This behavior is left undefined in no_std. Chosen by declaring a #[panic_handler] function.
+-panic-abort. Causes the abort instruction to be executed.
+-panic-halt. Causes the program, or the current thread, to halt by entering an infinite loop.
+-panic-itm. Panicking message is logged using the ITM, an ARM Cortex-M specific peripheral.
+-panic-semihosting. Panicking message is logged to the host using the semihosting technique.
+#[cfg(debug_assertions)]
+#[cfg(not(debug_assertions))]
+Using panic_halt & panic_abort
+
 ======================================================================
 * flash memory
 * single-precision floating point
@@ -111,4 +138,5 @@ qemu-system-arm to run the built project binary
 * Remote debugging
 * GDB (or LLDB)
 * gdb-multiarch or arm-none-eabi-gdb
+* logged using the ITM, an ARM Cortex-M specific peripheral
 ======================================================================
