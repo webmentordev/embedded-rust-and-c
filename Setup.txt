@@ -1,4 +1,4 @@
-ESP32 DevKit (DOIT-style, 30 pins, micro-USB)
+ESP32 DevKit (DOIT-style, 30 pins, micro-USB). It uses Xtensa, Not RISC-V
 Buy/Specs here: https://www.daraz.pk/products/i222111657-s1437471924.html
 
 Arduino IDE Setup
