@@ -98,14 +98,11 @@ Memory Mapped Registers
 - HAL Crate - a user-friendly API for a specific processor, embedded-hal traits such as a Serial struct for GPIO pins and a baud rate and to send bytes.
 - Board Crate - pre-configuring peripherals and GPIO pins for a specific development board. Alternative to HAL
 
-
-===================
 Semihosting
 ===================
 A mechanism that lets embedded devices do I/O on the host and mainly log messages to the host console
+Uses OpenOCD & QEMU
 
-
-===================
 Panicking
 ===================
 This behavior is left undefined in no_std. Chosen by declaring a #[panic_handler] function.
@@ -116,6 +113,34 @@ This behavior is left undefined in no_std. Chosen by declaring a #[panic_handler
 #[cfg(debug_assertions)]
 #[cfg(not(debug_assertions))]
 Using panic_halt & panic_abort
+
+Exceptions
+===================
+Hardware mechanism by which the processor handles asynchronous events and fatal errors.
+- Handlers can't be called from software
+- static mut variables safe to use inside them
+- #[exception] overrides the default behavior for a specific exception.
+- DefaultHandler is the default exception handler. It's marked #[no_mangle]
+- HardFault fires when the program enters an invalid state: fn(&ExceptionFrame) -> !
+
+Interrupts
+===================
+Interrupts vs. exceptions: Both are handled by the same interrupt controller, but exceptions are defined by Cortex-M, while interrupts are vendor/chip-specific.
+- Interrupts have programmable priorities, can nest and preempt each other.
+- Configure the peripheral to generate interrupt requests, set the handler's priority, then enable it in the interrupt controller.
+- Use the #[interrupt] attribute re-exported by the device crate
+- handlers can't be called directly and can use static mut variables safely for state.
+
+Peripherals
+===================
+- Linear and Real Memory Space
+- Memory Mapped Peripherals
+- Peripherals Registers [IMPORTANT]
+- hardware mutable global state
+- Borrow Checker rules for peripherals
+- Volatice methods (with Read-only & Read-write)
+- Software engineering, the singleton pattern
+- Mutable global variables problem in rust with unsafe
 
 ======================================================================
 * flash memory
@@ -139,4 +164,5 @@ Using panic_halt & panic_abort
 * GDB (or LLDB)
 * gdb-multiarch or arm-none-eabi-gdb
 * logged using the ITM, an ARM Cortex-M specific peripheral
+* Singleton pattern
 ======================================================================
