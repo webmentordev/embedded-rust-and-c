@@ -142,6 +142,31 @@ Peripherals
 - Software engineering, the singleton pattern
 - Mutable global variables problem in rust with unsafe
 
+Static Guarantees
+===================
+Rust’s type system prevents data races at compile time (see Send and Sync traits)
+- Used to check other properties at compile time
+- Used to enforce that configuration of I/O interfaces is done properly
+- the concept of ownership can be applied to peripherals
+- Typestate Programming: encoding of information about the current state of an object into the type of that object
+- into_foo() method consumes the original FooBuilder structure. Create new instanace to use, no reuse.
+- Strong Type system of Rust allows us inslude the necessary actions for state transitions into the methods.
+- peripherals of a microcontroller can be thought of as set of state machines
+- Compile Time Functional Safety incurs no runtime cost and no runtime penalty.
+- struct Enabled; is Zero Sized Types, has exro-cost abstraction - no data in represent in memory at runtime.
+- type states contain no actual data, and are instead used as markers. Optimizer will completely strip them away
+
+Portability
+===================
+Equalize differences between vendors & manufacturer is via a layer called Hardware Abstraction layer or HAL.
+- Hardware abstractions are sets of routines that emulate some platform-specific details for direct access to the hardware resources.
+- Write device-independent, high performance applications by providing standard operating system (OS) calls to hardware.
+- embedded-hal is set of traits which define implementation contracts bewteen HAL implementations, drivers and applications (or firmwares)
+- embedded-hal traits and crates reduces the complexity & give reuseablity
+- A driver implements a set of custom functionality for an internal or external component, connected to a peripheral
+- drivers include various sensors (temperature, magnetometer etc), display devices (LED arrays, LCD displays) and actuators (motors, transmitters)
+- The application binds the various parts together and ensures that the desired functionality is achieved
+
 ======================================================================
 * flash memory
 * single-precision floating point
@@ -165,4 +190,7 @@ Peripherals
 * gdb-multiarch or arm-none-eabi-gdb
 * logged using the ITM, an ARM Cortex-M specific peripheral
 * Singleton pattern
+* Compare and Swap (CAS) instructions
+* embedded-hal crate
+* Hardware Abstraction Layer (HAL) (https://en.wikipedia.org/wiki/Hardware_abstraction)
 ======================================================================
